@@ -1,0 +1,15 @@
+{%- comment -%}
+  This site has moved to https://rcais.computing.gatech.edu/.
+  Every page redirects to the same page on the new site; pages that do not
+  exist there (and the 404 page) go to the new home page.
+{%- endcomment -%}
+{%- assign new_site = "https://rcais.computing.gatech.edu" -%}
+{%- assign moved_pages = "/agenda/,/cfp/,/doctoral-consortium/,/location/,/organization/,/prospectus/,/registration/" | split: "," -%}
+{%- if moved_pages contains page.url -%}
+  {%- assign new_path = page.url | remove_first: "/" | split: "/" | first | prepend: "/" -%}
+{%- else -%}
+  {%- assign new_path = "/" -%}
+{%- endif -%}
+<link rel="canonical" href="{{ new_site }}{{ new_path }}">
+<script>window.location.replace("{{ new_site }}{{ new_path }}" + window.location.hash);</script>
+<meta http-equiv="refresh" content="0; url={{ new_site }}{{ new_path }}">
